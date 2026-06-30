@@ -23,12 +23,18 @@ void main(){
     if(totalResult==null){
       while(true){  
        print("Please enter the first number:");
-       String? input1 =stdin.readLineSync();
+       String? input1 =stdin.readLineSync()?.trim();
+
+       if(input1?.toLowerCase() == 'x') {
+    print("Turning off");
+    return;
+  }
        totalResult=double.tryParse(input1?? '');
 
        if(totalResult!=null){
         break;
        }print("invalid type,please enter a number");
+       
        
     }
     }else{
@@ -57,7 +63,11 @@ void main(){
    double?num2;
    while(true){
     print('please enter the second number:');
-    String?input2=stdin.readLineSync();
+    String?input2=stdin.readLineSync()?.trim();
+    if(input2?.toLowerCase()=='x'){
+    print('Turning Off');
+    return;
+    }
     num2=double.tryParse(input2??'');
     if(num2==null){
     print('Please enter a number');
